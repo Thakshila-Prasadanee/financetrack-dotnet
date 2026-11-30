@@ -1,0 +1,152 @@
+[1mdiff --git a/src/FinanceTrack.Console/Program.cs b/src/FinanceTrack.Console/Program.cs[m
+[1mindex 0c3349f..a1cad7f 100644[m
+[1m--- a/src/FinanceTrack.Console/Program.cs[m
+[1m+++ b/src/FinanceTrack.Console/Program.cs[m
+[36m@@ -1,8 +1,28 @@[m
+[31m-﻿Console.WriteLine("==============================");[m
+[31m-Console.WriteLine("        FINANCETRACK          ");[m
+[31m-Console.WriteLine("==============================");[m
+[32m+[m[32m﻿// ==========================================[m
+[32m+[m[32m// Task 01 - Application Constants[m
+[32m+[m[32m// ==========================================[m
+ [m
+[31m-Console.WriteLine("Welcome to FinanceTrack!");[m
+[32m+[m[32mconst string AppName = "FinanceTrack";[m
+[32m+[m[32mconst string AppVersion = "v0.1.0";[m
+[32m+[m[32mconst string Currency = "LKR";[m
+[32m+[m[32mconst int MonthsPerYear = 12;[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Day 01 - Welcome Screen[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine("====================================");[m
+[32m+[m[32mConsole.WriteLine($"          {AppName.ToUpper()}");[m
+[32m+[m[32mConsole.WriteLine($"              {AppVersion}");[m
+[32m+[m[32mConsole.WriteLine("====================================");[m
+[32m+[m
+[32m+[m[32mConsole.Write("Enter your name: ");[m
+[32m+[m[32mstring? userName = Console.ReadLine();[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine($"Welcome, {userName}!");[m
+[32m+[m[32mConsole.WriteLine($"Date: {DateTime.Now:yyyy-MM-dd}");[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine();[m
+ [m
+ Console.WriteLine("1. Add Income");[m
+ Console.WriteLine("2. Add Expense");[m
+[36m@@ -11,7 +31,111 @@[m [mConsole.WriteLine("4. View Balance");[m
+ Console.WriteLine("5. Exit");[m
+ [m
+ Console.Write("Select an option: ");[m
+[31m-[m
+ string? option = Console.ReadLine();[m
+ [m
+[31m-Console.WriteLine($"You selected: {option}");[m
+\ No newline at end of file[m
+[32m+[m[32mConsole.WriteLine($"You selected: {option}");[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine();[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Task 02 - Read User Input[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mConsole.Write("Enter monthly income: ");[m
+[32m+[m[32mstring? incomeInput = Console.ReadLine();[m
+[32m+[m
+[32m+[m[32mbool isIncomeValid = decimal.TryParse([m
+[32m+[m[32m    incomeInput,[m
+[32m+[m[32m    out decimal monthlyIncome[m
+[32m+[m[32m);[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Task 03 - Validate Income[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mif (!isIncomeValid || monthlyIncome < 0)[m
+[32m+[m[32m{[m
+[32m+[m[32m    Console.WriteLine("Invalid income.");[m
+[32m+[m[32m    return;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m// Read monthly expenses[m
+[32m+[m
+[32m+[m[32mConsole.Write("Enter monthly expenses: ");[m
+[32m+[m[32mstring? expenseInput = Console.ReadLine();[m
+[32m+[m
+[32m+[m[32mbool isExpenseValid = decimal.TryParse([m
+[32m+[m[32m    expenseInput,[m
+[32m+[m[32m    out decimal monthlyExpenses[m
+[32m+[m[32m);[m
+[32m+[m
+[32m+[m[32m// Validate expenses[m
+[32m+[m
+[32m+[m[32mif (!isExpenseValid || monthlyExpenses < 0)[m
+[32m+[m[32m{[m
+[32m+[m[32m    Console.WriteLine("Invalid expenses.");[m
+[32m+[m[32m    return;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Task 04 - Calculate Balance[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mdecimal balance = monthlyIncome - monthlyExpenses;[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Task 05 - Calculate Percentages[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mdecimal? savingsPercentage = null;[m
+[32m+[m[32mdecimal? expensePercentage = null;[m
+[32m+[m
+[32m+[m[32mif (monthlyIncome > 0)[m
+[32m+[m[32m{[m
+[32m+[m[32m    savingsPercentage = (balance / monthlyIncome) * 100m;[m
+[32m+[m
+[32m+[m[32m    expensePercentage = (monthlyExpenses / monthlyIncome) * 100m;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Calculate Annual Estimates[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mdecimal annualIncome = monthlyIncome * MonthsPerYear;[m
+[32m+[m[32mdecimal annualSavings = balance * MonthsPerYear;[m
+[32m+[m
+[32m+[m[32m// ==========================================[m
+[32m+[m[32m// Task 06 - Display Financial Summary[m
+[32m+[m[32m// ==========================================[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine();[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine("====================================");[m
+[32m+[m[32mConsole.WriteLine("     MONTHLY FINANCIAL SUMMARY");[m
+[32m+[m[32mConsole.WriteLine("====================================");[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine($"Income:   {Currency} {monthlyIncome:N2}");[m
+[32m+[m[32mConsole.WriteLine($"Expenses: {Currency} {monthlyExpenses:N2}");[m
+[32m+[m[32mConsole.WriteLine($"Balance:  {Currency} {balance:N2}");[m
+[32m+[m
+[32m+[m[32m// Display percentages[m
+[32m+[m
+[32m+[m[32mif (monthlyIncome > 0)[m
+[32m+[m[32m{[m
+[32m+[m[32m    Console.WriteLine($"Savings Percentage: {savingsPercentage:F2}%");[m
+[32m+[m[32m    Console.WriteLine($"Expense Percentage: {expensePercentage:F2}%");[m
+[32m+[m[32m}[m
+[32m+[m[32melse[m
+[32m+[m[32m{[m
+[32m+[m[32m    Console.WriteLine("Savings Percentage: N/A");[m
+[32m+[m[32m    Console.WriteLine("Expense Percentage: N/A");[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine();[m
+[32m+[m
+[32m+[m[32m// Display annual estimates[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine($"Estimated Annual Income:  {Currency} {annualIncome:N2}");[m
+[32m+[m[32mConsole.WriteLine($"Estimated Annual Savings: {Currency} {annualSavings:N2}");[m
+[32m+[m
+[32m+[m[32mConsole.WriteLine("====================================");[m
